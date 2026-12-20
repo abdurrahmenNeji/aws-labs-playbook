@@ -1,0 +1,22 @@
+# AWS credentials & private keys (never commit secrets)
+*.pem
+*.ppk
+.aws/
+credentials
+*credentials*.csv
+*accessKeys*.csv
+*rootkey*.csv
+.env
+.env.*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & local scratch
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
