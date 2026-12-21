@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
   <title id="t">AWS LABS PLAYBOOK — Abdurrahmen Neji</title>
-  <desc id="d">IAM · Multi-AZ VPC · EC2 · EBS Snapshots · Multi-AZ RDS — Architecting &amp; securing the cloud, one lab at a time.</desc>
+  <desc id="d">IAM · Multi-AZ VPC · EC2 · EBS · Multi-AZ RDS · ALB &amp; ASG — Architecting &amp; securing the cloud, one lab at a time.</desc>
   <style>
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
     .sans { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
@@ -142,7 +142,7 @@
       </circle>
       <g opacity=".6">
         <text class="mono" font-size="9.5" fill="#a78bfa" letter-spacing="2.4" textLength="792" lengthAdjust="spacing">
-          <textPath href="#ringPath">IAM · MULTI-AZ VPC · EC2 · EBS SNAPSHOTS · MULTI-AZ RDS · </textPath>
+          <textPath href="#ringPath">IAM · MULTI-AZ VPC · EC2 · EBS · MULTI-AZ RDS · ALB &amp; ASG · </textPath>
         </text>
         <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite" />
       </g>
@@ -194,7 +194,7 @@
       <text x="72" y="182" class="sans" font-size="54" font-weight="800" letter-spacing="2.5" textLength="650" lengthAdjust="spacing" fill="url(#shine)" opacity=".6">AWS LABS PLAYBOOK</text>
     </g>
     <g class="rise d3">
-      <text x="73" y="224" class="sans" font-size="18.5" font-weight="500" fill="#f3e8ff" opacity=".92">IAM <tspan fill="#a855f7">·</tspan> Multi-AZ VPC <tspan fill="#a855f7">·</tspan> EC2 <tspan fill="#a855f7">·</tspan> EBS Snapshots <tspan fill="#a855f7">·</tspan> Multi-AZ RDS</text>
+      <text x="73" y="224" class="sans" font-size="18.5" font-weight="500" fill="#f3e8ff" opacity=".92">IAM <tspan fill="#a855f7">·</tspan> Multi-AZ VPC <tspan fill="#a855f7">·</tspan> EC2 <tspan fill="#a855f7">·</tspan> EBS <tspan fill="#a855f7">·</tspan> Multi-AZ RDS <tspan fill="#a855f7">·</tspan> ALB &amp; ASG</text>
     </g>
     <g class="rise d4">
       <rect x="73" y="246" width="400" height="2" rx="1" fill="url(#accent)" />

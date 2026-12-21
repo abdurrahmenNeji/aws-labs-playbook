@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">Lab 06 Architecture — Public ALB &amp; Private Auto Scaling Group (2–6)</title>
+  <desc id="d">Internet Load Test routes through LabELB Application Load Balancer in Public Subnets 1 and 2 to target group LabGroup across Private Subnets 1 and 2 managed by Lab Auto Scaling Group (2 to 6 t2.micro instances from WebServerAMI) and CloudWatch CPU 60% target-tracking alarms.</desc>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .sans { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05030a" />
+      <stop offset=".55" stop-color="#0d0818" />
+      <stop offset="1" stop-color="#05030a" />
+    </linearGradient>
+    <linearGradient id="boxFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1033" />
+      <stop offset="1" stop-color="#110b22" />
+    </linearGradient>
+    <linearGradient id="pubGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132238" stop-opacity=".95" />
+      <stop offset="1" stop-color="#0e1628" stop-opacity=".95" />
+    </linearGradient>
+    <linearGradient id="privGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1033" stop-opacity=".95" />
+      <stop offset="1" stop-color="#110b22" stop-opacity=".95" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3b1d6a" stroke-width=".55" opacity=".35" />
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="960" height="420" rx="16" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="960" height="420" fill="url(#bg)" />
+    <rect width="960" height="420" fill="url(#grid)" />
+
+    <!-- Header bar -->
+    <rect x="0" y="0" width="960" height="42" fill="#110b22" fill-opacity=".92" />
+    <line x1="0" y1="42.5" x2="960" y2="42.5" stroke="#3b1d6a" stroke-width="1" />
+    <circle cx="24" cy="21" r="3.5" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;.3;1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="38" y="25" class="mono" font-size="11.5" font-weight="700" fill="#c084fc" letter-spacing="1.5">LAB 06 ARCHITECTURE <tspan fill="#a78bfa" font-weight="400">//</tspan> <tspan fill="#f3e8ff">PUBLIC ALB + PRIVATE AUTO SCALING (2–6)</tspan></text>
+    <text x="936" y="25" text-anchor="end" class="mono" font-size="10" fill="#38bdf8" letter-spacing="1.2">vpc-05f6368a4e81991fb</text>
+
+    <!-- Internet / Load Test pill -->
+    <rect x="330" y="54" width="300" height="32" rx="16" fill="#150d2b" stroke="#38bdf8" stroke-width="1.2" />
+    <text x="480" y="74" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#38bdf8">INTERNET · Load Test (HTTP :80)</text>
+    <line x1="480" y1="86" x2="480" y2="114" stroke="#38bdf8" stroke-width="1.8" />
+    <polygon points="480,116 475.5,108 484.5,108" fill="#38bdf8" />
+    <circle r="3" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="1.4s" repeatCount="indefinite" path="M 480 86 L 480 114" />
+    </circle>
+
+    <!-- VPC Outer Frame -->
+    <rect x="30" y="102" width="900" height="284" rx="14" fill="#0b0716" fill-opacity=".8" stroke="#a855f7" stroke-width="1.4" />
+    <rect x="46" y="92" width="150" height="20" rx="6" fill="#1a1033" stroke="#a855f7" stroke-width="1" />
+    <text x="121" y="105.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#f3e8ff">VPC: Lab VPC</text>
+
+    <!-- Public Tier Band (Public Subnet 1 & 2) -->
+    <rect x="52" y="120" width="276" height="58" rx="10" fill="url(#pubGrad)" stroke="#38bdf8" stroke-width="1.1" />
+    <text x="190" y="138" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#38bdf8">Public Subnet 1 (AZ 1)</text>
+    <text x="190" y="156" text-anchor="middle" class="mono" font-size="8.4" fill="#a78bfa">ALB ENI · Web Security Group</text>
+
+    <rect x="632" y="120" width="276" height="58" rx="10" fill="url(#pubGrad)" stroke="#38bdf8" stroke-width="1.1" />
+    <text x="770" y="138" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#38bdf8">Public Subnet 2 (AZ 2)</text>
+    <text x="770" y="156" text-anchor="middle" class="mono" font-size="8.4" fill="#a78bfa">ALB ENI · Web Security Group</text>
+
+    <!-- Central ALB card spanning across Public Subnets -->
+    <rect x="304" y="116" width="352" height="66" rx="12" fill="url(#boxFill)" stroke="#38bdf8" stroke-width="1.6" />
+    <text x="480" y="137" text-anchor="middle" class="sans" font-size="13.2" font-weight="700" fill="#f3e8ff">LabELB · Application Load Balancer</text>
+    <text x="480" y="154" text-anchor="middle" class="mono" font-size="8.9" fill="#38bdf8">Internet-facing · Listener HTTP:80 → LabGroup</text>
+    <text x="480" y="170" text-anchor="middle" class="mono" font-size="8.2" fill="#a78bfa">*.us-east-1.elb.amazonaws.com</text>
+
+    <!-- Traffic fan-out from ALB to Private Subnets -->
+    <g fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round">
+      <path d="M 410 182 V 198 H 230 V 222" />
+      <path d="M 550 182 V 198 H 650 V 222" />
+    </g>
+    <polygon points="230,224 225.5,216 234.5,216" fill="#38bdf8" />
+    <polygon points="650,224 645.5,216 654.5,216" fill="#38bdf8" />
+    <circle r="3" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="2.6s" repeatCount="indefinite" path="M 410 182 V 198 H 230 V 222" />
+    </circle>
+    <circle r="3" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M 550 182 V 198 H 650 V 222" />
+    </circle>
+
+    <!-- ASG Container -->
+    <rect x="52" y="206" width="856" height="106" rx="12" fill="#0f091e" stroke="#c084fc" stroke-width="1.3" stroke-dasharray="6 3" />
+    <rect x="70" y="196" width="290" height="19" rx="6" fill="#211240" stroke="#c084fc" stroke-width=".9" />
+    <text x="215" y="209" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#c084fc">Lab Auto Scaling Group · Min 2 · Des 2 · Max 6</text>
+    <rect x="650" y="196" width="242" height="19" rx="6" fill="#1b1138" stroke="#a855f7" stroke-width=".9" />
+    <text x="771" y="209" text-anchor="middle" class="mono" font-size="8.4" fill="#e9d5ff">Template: LabConfig → WebServerAMI</text>
+
+    <!-- Private Subnet 1 -->
+    <rect x="68" y="224" width="380" height="74" rx="10" fill="url(#privGrad)" stroke="#7c3aed" stroke-width="1.2" />
+    <text x="84" y="242" class="mono" font-size="9.2" font-weight="700" fill="#c084fc">Private Subnet 1 (AZ 1)</text>
+    <rect x="84" y="250" width="204" height="38" rx="8" fill="#1a1033" stroke="#38bdf8" stroke-width="1.2" />
+    <circle cx="99" cy="269" r="3.5" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="111" y="266" class="sans" font-size="11.2" font-weight="700" fill="#f3e8ff">Lab Instance</text>
+    <text x="111" y="280" class="mono" font-size="8.1" fill="#38bdf8">t2.micro · healthy</text>
+    <rect x="302" y="250" width="130" height="38" rx="8" fill="#150d2b" stroke="#c084fc" stroke-width="1" stroke-dasharray="4 3" />
+    <text x="367" y="267" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#c084fc">+ Scale-Out Slot</text>
+    <text x="367" y="280" text-anchor="middle" class="mono" font-size="7.6" fill="#a78bfa">up to 6 total</text>
+
+    <!-- Private Subnet 2 -->
+    <rect x="512" y="224" width="380" height="74" rx="10" fill="url(#privGrad)" stroke="#7c3aed" stroke-width="1.2" />
+    <text x="528" y="242" class="mono" font-size="9.2" font-weight="700" fill="#c084fc">Private Subnet 2 (AZ 2)</text>
+    <rect x="528" y="250" width="204" height="38" rx="8" fill="#1a1033" stroke="#38bdf8" stroke-width="1.2" />
+    <circle cx="543" cy="269" r="3.5" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;.3;1" dur="1.8s" begin="-0.9s" repeatCount="indefinite" />
+    </circle>
+    <text x="555" y="266" class="sans" font-size="11.2" font-weight="700" fill="#f3e8ff">Lab Instance</text>
+    <text x="555" y="280" class="mono" font-size="8.1" fill="#38bdf8">t2.micro · healthy</text>
+    <rect x="746" y="250" width="130" height="38" rx="8" fill="#150d2b" stroke="#c084fc" stroke-width="1" stroke-dasharray="4 3" />
+    <text x="811" y="267" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#c084fc">+ Scale-Out Slot</text>
+    <text x="811" y="280" text-anchor="middle" class="mono" font-size="7.6" fill="#a78bfa">CPU &gt; 60% trigger</text>
+
+    <!-- Bottom row inside VPC: CloudWatch Alarms + Scaling Policy + AMI Retirement -->
+    <rect x="68" y="326" width="268" height="46" rx="10" fill="url(#boxFill)" stroke="#f43f5e" stroke-width="1.2" />
+    <text x="202" y="346" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#f43f5e">CloudWatch Alarms (1-min)</text>
+    <text x="202" y="362" text-anchor="middle" class="mono" font-size="8.3" fill="#e9d5ff">AlarmLow → OK → AlarmHigh (In alarm)</text>
+
+    <line x1="336" y1="349" x2="368" y2="349" stroke="#f43f5e" stroke-width="1.6" />
+    <polygon points="370,349 362,344.5 362,353.5" fill="#f43f5e" />
+
+    <rect x="370" y="326" width="248" height="46" rx="10" fill="url(#boxFill)" stroke="#a855f7" stroke-width="1.2" />
+    <text x="494" y="346" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#c084fc">LabScalingPolicy</text>
+    <text x="494" y="362" text-anchor="middle" class="mono" font-size="8.3" fill="#e9d5ff">Target Tracking · Avg CPU = 60%</text>
+
+    <!-- Feedback arrow from Policy up into ASG -->
+    <path d="M 494 326 V 312" stroke="#c084fc" stroke-width="1.6" fill="none" />
+    <polygon points="494,310 489.5,318 498.5,318" fill="#c084fc" />
+    <circle r="2.8" fill="#f43f5e" filter="url(#glow)">
+      <animateMotion dur="2s" repeatCount="indefinite" path="M 202 326 V 312" />
+    </circle>
+
+    <!-- Original Web Server 1 retirement callout -->
+    <rect x="646" y="326" width="246" height="46" rx="10" fill="#1f0d1b" stroke="#f43f5e" stroke-width="1" stroke-dasharray="4 3" />
+    <text x="769" y="346" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#f43f5e">Web Server 1 (Standalone)</text>
+    <text x="769" y="362" text-anchor="middle" class="mono" font-size="8.1" fill="#e9d5ff">Baked → WebServerAMI → Terminated</text>
+
+    <!-- Bottom Legend -->
+    <g class="mono" font-size="9.5" fill="#a78bfa">
+      <circle cx="44" cy="403" r="3.5" fill="#38bdf8" />
+      <text x="54" y="406">Public ALB (HTTP :80 → LabGroup)</text>
+      <circle cx="290" cy="403" r="3.5" fill="#c084fc" />
+      <text x="300" y="406">Private Auto Scaling Fleet (2–6)</text>
+      <circle cx="536" cy="403" r="3.5" fill="#f43f5e" />
+      <text x="546" y="406">CloudWatch CPU 60% Scale-Out</text>
+      <text x="926" y="406" text-anchor="end" fill="#e9d5ff">Detailed Monitoring: Enabled</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="959" height="419" rx="15.5" fill="none" stroke="#3b1d6a" stroke-width="1" />
+</svg>

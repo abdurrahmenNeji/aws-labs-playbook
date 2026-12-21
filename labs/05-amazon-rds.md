@@ -6,7 +6,7 @@
   <a href="../README.md"><img src="https://img.shields.io/badge/-%E2%86%90%20Back%20to%20Playbook-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Back to Playbook"/></a>
   <a href="./04-amazon-ebs.md"><img src="https://img.shields.io/badge/-%E2%86%90%20Lab%2004%3A%20EBS-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Lab 04: EBS"/></a>
   <img src="https://img.shields.io/badge/LAB%2005-AMAZON%20RDS-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Lab 05 Amazon RDS"/>
-  <img src="https://img.shields.io/badge/MULTI--AZ-MySQL-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Multi-AZ MySQL"/>
+  <a href="./06-alb-auto-scaling.md"><img src="https://img.shields.io/badge/-Next%3A%20Lab%2006%20%E2%86%92-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Next: Lab 06"/></a>
 </p>
 
 # Lab 05: Build Your DB Server and Interact With Your DB Using an App
@@ -88,5 +88,7 @@ Deploy a Multi-AZ Amazon RDS MySQL database inside a private VPC subnet group, r
 <p align="center">
   <a href="./04-amazon-ebs.md"><img src="https://img.shields.io/badge/-%E2%86%90%20Previous%3A%20Lab%2004%20%C2%B7%20Amazon%20EBS-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Previous: Lab 04 Amazon EBS"/></a>
   &nbsp;
-  <a href="../README.md"><img src="https://img.shields.io/badge/-Back%20to%20Playbook%20%E2%86%92-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Back to Playbook"/></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/-Back%20to%20Playbook-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Back to Playbook"/></a>
+  &nbsp;
+  <a href="./06-alb-auto-scaling.md"><img src="https://img.shields.io/badge/-Next%3A%20Lab%2006%20%C2%B7%20ALB%20%26%20ASG%20%E2%86%92-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Next: Lab 06 ALB and ASG"/></a>
 </p>
