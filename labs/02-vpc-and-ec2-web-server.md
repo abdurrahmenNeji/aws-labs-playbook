@@ -6,7 +6,7 @@
   <a href="../README.md"><img src="https://img.shields.io/badge/-%E2%86%90%20Back%20to%20Playbook-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Back to Playbook"/></a>
   <a href="./01-aws-iam.md"><img src="https://img.shields.io/badge/-%E2%86%90%20Lab%2001%3A%20IAM-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Lab 01: IAM"/></a>
   <img src="https://img.shields.io/badge/LAB%2002-VPC%20%26%20EC2-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Lab 02 VPC and EC2"/>
-  <img src="https://img.shields.io/badge/MULTI--AZ-us--east--1-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Multi-AZ us-east-1"/>
+  <a href="./03-amazon-ec2.md"><img src="https://img.shields.io/badge/-Next%3A%20Lab%2003%20%E2%86%92-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Next: Lab 03"/></a>
 </p>
 
 # Lab 02: Build a Multi-AZ VPC and Launch an EC2 Web Server
@@ -120,5 +120,7 @@ service httpd start
 <p align="center">
   <a href="./01-aws-iam.md"><img src="https://img.shields.io/badge/-%E2%86%90%20Previous%3A%20Lab%2001%20%C2%B7%20AWS%20IAM-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Previous: Lab 01 AWS IAM"/></a>
   &nbsp;
-  <a href="../README.md"><img src="https://img.shields.io/badge/-Back%20to%20Playbook%20%E2%86%92-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Back to Playbook"/></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/-Back%20to%20Playbook-0d0818?style=for-the-badge&labelColor=3b1d6a" alt="Back to Playbook"/></a>
+  &nbsp;
+  <a href="./03-amazon-ec2.md"><img src="https://img.shields.io/badge/-Next%3A%20Lab%2003%20%C2%B7%20Amazon%20EC2%20%E2%86%92-0d0818?style=for-the-badge&labelColor=7c3aed" alt="Next: Lab 03 Amazon EC2"/></a>
 </p>

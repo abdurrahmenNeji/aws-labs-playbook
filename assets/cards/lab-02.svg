@@ -34,7 +34,7 @@
   </g>
   <rect x="1" y="1" width="418" height="158" rx="14" fill="none" stroke="#3b1d6a" stroke-width="1.2" />
   <rect x="1" y="1" width="418" height="158" rx="14" fill="none" stroke="url(#glint)" stroke-width="1.6" pathLength="1000" stroke-dasharray="110 890" stroke-linecap="round" filter="url(#softGlow)">
-    <animate attributeName="stroke-dashoffset" values="1000;0" dur="7s" begin="-3.9s" repeatCount="indefinite" />
+    <animate attributeName="stroke-dashoffset" values="1000;0" dur="7s" begin="-2.2s" repeatCount="indefinite" />
   </rect>
   <rect x="1" y="26" width="3" height="40" rx="1.5" fill="#38bdf8" filter="url(#softGlow)" />
 

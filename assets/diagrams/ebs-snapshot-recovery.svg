@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="t d">
+  <title id="t">Lab 04 Architecture — EBS Volume, Snapshot Backup &amp; Recovery</title>
+  <desc id="d">EC2 Lab instance accessed via SSM Session Manager with attached EBS volume My Volume (/dev/sdb), backed up to My Snapshot in Amazon S3, and restored to Restored Volume (/dev/sdc) in us-east-1a.</desc>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .sans { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05030a" />
+      <stop offset=".55" stop-color="#0d0818" />
+      <stop offset="1" stop-color="#05030a" />
+    </linearGradient>
+    <linearGradient id="boxFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1033" />
+      <stop offset="1" stop-color="#110b22" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3b1d6a" stroke-width=".55" opacity=".38" />
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="960" height="360" rx="16" /></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="960" height="360" fill="url(#bg)" />
+    <rect width="960" height="360" fill="url(#grid)" />
+
+    <rect x="0" y="0" width="960" height="44" fill="#110b22" fill-opacity=".92" />
+    <line x1="0" y1="44.5" x2="960" y2="44.5" stroke="#3b1d6a" stroke-width="1" />
+    <circle cx="24" cy="22" r="3.5" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;.3;1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="38" y="26" class="mono" font-size="11.5" font-weight="700" fill="#c084fc" letter-spacing="1.6">LAB 04 ARCHITECTURE <tspan fill="#a78bfa" font-weight="400">//</tspan> <tspan fill="#f3e8ff">EBS VOLUME, SNAPSHOT &amp; RECOVERY</tspan></text>
+    <text x="936" y="26" text-anchor="end" class="mono" font-size="10" fill="#38bdf8" letter-spacing="1.3">AZ: us-east-1a · SSM ACCESS</text>
+
+    <!-- Zonal Boundary: us-east-1a -->
+    <rect x="34" y="66" width="590" height="246" rx="14" fill="#0b0716" fill-opacity=".75" stroke="#a855f7" stroke-width="1.3" stroke-dasharray="6 4" />
+    <rect x="52" y="56" width="230" height="20" rx="6" fill="#1a1033" stroke="#a855f7" stroke-width="1" />
+    <text x="167" y="69.5" text-anchor="middle" class="mono" font-size="9.6" font-weight="700" fill="#c084fc">AVAILABILITY ZONE · us-east-1a</text>
+
+    <!-- SSM Pill -> EC2 Lab -->
+    <rect x="58" y="92" width="184" height="36" rx="18" fill="#102433" stroke="#38bdf8" stroke-width="1.1" />
+    <text x="150" y="109" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#38bdf8">SSM Session Manager</text>
+    <text x="150" y="121" text-anchor="middle" class="mono" font-size="8.1" fill="#e9d5ff">No SSH Key · No Port 22</text>
+    <line x1="150" y1="128" x2="150" y2="154" stroke="#38bdf8" stroke-width="1.6" />
+    <polygon points="150,156 145.5,148 154.5,148" fill="#38bdf8" />
+
+    <!-- EC2: Lab -->
+    <rect x="58" y="156" width="184" height="122" rx="12" fill="url(#boxFill)" stroke="#38bdf8" stroke-width="1.4" />
+    <circle cx="76" cy="176" r="4" fill="#38bdf8" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="88" y="180" class="sans" font-size="13.5" font-weight="700" fill="#f3e8ff">EC2 · Lab</text>
+    <text x="72" y="198" class="mono" font-size="8.9" fill="#a78bfa">i-06e6fd08669806ca0</text>
+    <line x1="72" y1="208" x2="228" y2="208" stroke="#3b1d6a" stroke-width=".9" />
+    <g class="mono" font-size="9.1" fill="#e9d5ff">
+      <text x="72" y="226">• /dev/xvdb →</text>
+      <text x="82" y="240" fill="#38bdf8">/mnt/data-store</text>
+      <text x="72" y="257">• /dev/sdc →</text>
+      <text x="82" y="271" fill="#c084fc">/mnt/data-store2</text>
+    </g>
+
+    <!-- Primary EBS Volume: My Volume -->
+    <rect x="316" y="92" width="280" height="90" rx="12" fill="url(#boxFill)" stroke="#a855f7" stroke-width="1.4" />
+    <text x="334" y="114" class="sans" font-size="13" font-weight="700" fill="#f3e8ff">My Volume (Primary)</text>
+    <text x="580" y="114" text-anchor="end" class="mono" font-size="9.5" fill="#38bdf8">1 GiB · gp2</text>
+    <text x="334" y="131" class="mono" font-size="8.9" fill="#a78bfa">vol-0fa2ac5446cbf8c1c · ext3 · /etc/fstab</text>
+    <rect x="334" y="142" width="244" height="28" rx="7" fill="#230d1d" stroke="#f43f5e" stroke-width=".9" />
+    <text x="456" y="159.5" text-anchor="middle" class="mono" font-size="8.8" fill="#f43f5e">Live test: sudo rm /mnt/data-store/file.txt</text>
+
+    <!-- Restored EBS Volume -->
+    <rect x="316" y="206" width="280" height="84" rx="12" fill="url(#boxFill)" stroke="#38bdf8" stroke-width="1.4" />
+    <text x="334" y="229" class="sans" font-size="13" font-weight="700" fill="#f3e8ff">Restored Volume</text>
+    <text x="580" y="229" text-anchor="end" class="mono" font-size="9.5" fill="#c084fc">1 GiB · gp3</text>
+    <text x="334" y="246" class="mono" font-size="8.9" fill="#a78bfa">Created from My Snapshot · Device /dev/sdc</text>
+    <rect x="334" y="256" width="244" height="24" rx="7" fill="#102433" stroke="#38bdf8" stroke-width=".9" />
+    <text x="456" y="271.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#38bdf8">✓ /mnt/data-store2/file.txt INTACT</text>
+
+    <!-- Attach lines EC2 <-> EBS -->
+    <g fill="none" stroke-width="1.6" stroke-linecap="round">
+      <path d="M 242 195 H 276 V 137 H 316" stroke="#a855f7" />
+      <path d="M 242 248 H 316" stroke="#38bdf8" />
+    </g>
+    <text x="278" y="130" text-anchor="middle" class="mono" font-size="8.4" fill="#c084fc">/dev/sdb</text>
+    <text x="278" y="241" text-anchor="middle" class="mono" font-size="8.4" fill="#38bdf8">/dev/sdc</text>
+
+    <!-- Regional Backup Box: S3 Snapshot -->
+    <rect x="664" y="92" width="262" height="198" rx="14" fill="#0e0a1d" stroke="#38bdf8" stroke-width="1.4" />
+    <rect x="664" y="92" width="262" height="32" rx="14" fill="#122138" />
+    <rect x="664" y="112" width="262" height="12" fill="#122138" />
+    <text x="795" y="112" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#38bdf8" letter-spacing="1.2">REGIONAL · AMAZON S3</text>
+
+    <rect x="688" y="144" width="214" height="92" rx="10" fill="url(#boxFill)" stroke="#c084fc" stroke-width="1.2" />
+    <!-- Stacked disk/snapshot icon -->
+    <ellipse cx="795" cy="166" rx="22" ry="7" fill="#1b1138" stroke="#c084fc" stroke-width="1.4" />
+    <path d="M773 166 v10 c0 3.8 9.8 7 22 7 s22 -3.2 22 -7 v-10" fill="#150d2b" stroke="#c084fc" stroke-width="1.3" />
+    <text x="795" y="203" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#f3e8ff">My Snapshot</text>
+    <text x="795" y="220" text-anchor="middle" class="mono" font-size="8.7" fill="#a78bfa">snap-0f783f2a0f39fb573</text>
+
+    <text x="795" y="259" text-anchor="middle" class="mono" font-size="8.8" fill="#e9d5ff">Incremental · Multi-AZ durable</text>
+    <text x="795" y="274" text-anchor="middle" class="mono" font-size="8.6" fill="#38bdf8">Point-in-time recovery</text>
+
+    <!-- Backup & Restore animated flows -->
+    <g fill="none" stroke-width="1.8" stroke-linecap="round">
+      <path d="M 596 137 H 644 V 176 H 688" stroke="#c084fc" />
+      <path d="M 688 214 H 644 V 248 H 596" stroke="#38bdf8" />
+    </g>
+    <polygon points="688,176 680,171.5 680,180.5" fill="#c084fc" />
+    <polygon points="596,248 604,243.5 604,252.5" fill="#38bdf8" />
+
+    <circle r="3.2" fill="#c084fc" filter="url(#glow)">
+      <animateMotion dur="2.6s" repeatCount="indefinite" path="M 596 137 H 644 V 176 H 688" />
+    </circle>
+    <circle r="3.2" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M 688 214 H 644 V 248 H 596" />
+    </circle>
+
+    <!-- Flow Labels -->
+    <text x="644" y="130" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#c084fc">BACKUP</text>
+    <text x="644" y="264" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#38bdf8">RESTORE</text>
+
+    <!-- Bottom Legend -->
+    <line x1="34" y1="326" x2="926" y2="326" stroke="#3b1d6a" stroke-width=".8" />
+    <g class="mono" font-size="9.5" fill="#a78bfa">
+      <circle cx="44" cy="342" r="3.5" fill="#a855f7" />
+      <text x="54" y="345">Live EBS Volumes (Single-AZ)</text>
+      <circle cx="268" cy="342" r="3.5" fill="#c084fc" />
+      <text x="278" y="345">Snapshot Backup (S3 Multi-AZ)</text>
+      <circle cx="498" cy="342" r="3.5" fill="#38bdf8" />
+      <text x="508" y="345">SSM Access &amp; Recovered Volume</text>
+      <text x="926" y="345" text-anchor="end" fill="#e9d5ff">/etc/fstab persists across reboot</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="959" height="359" rx="15.5" fill="none" stroke="#3b1d6a" stroke-width="1" />
+</svg>

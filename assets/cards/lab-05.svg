@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="0 0 420 160" role="img" aria-labelledby="t">
+  <title id="t">Multi-AZ RDS DB &amp; Web App — Private MySQL Multi-AZ DB, SG chaining :3306 &amp; live Address Book app integration.</title>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .sans { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#150d2b" />
+      <stop offset="1" stop-color="#0d0818" />
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a855f7" />
+      <stop offset="1" stop-color="#38bdf8" />
+    </linearGradient>
+    <radialGradient id="corner" gradientUnits="userSpaceOnUse" cx="400" cy="0" r="220">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity=".22" />
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="c"><rect x="1" y="1" width="418" height="158" rx="14" /></clipPath>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="418" height="158" rx="14" fill="url(#bg)" />
+  <g clip-path="url(#c)">
+    <rect width="420" height="160" fill="url(#corner)" />
+    <g transform="translate(372 118)" fill="none" opacity=".16">
+      <circle r="54" stroke="#a855f7" stroke-width="1" stroke-dasharray="2 6">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite" />
+      </circle>
+    </g>
+  </g>
+  <rect x="1" y="1" width="418" height="158" rx="14" fill="none" stroke="#3b1d6a" stroke-width="1.2" />
+  <rect x="1" y="1" width="418" height="158" rx="14" fill="none" stroke="url(#glint)" stroke-width="1.6" pathLength="1000" stroke-dasharray="110 890" stroke-linecap="round" filter="url(#softGlow)">
+    <animate attributeName="stroke-dashoffset" values="1000;0" dur="7s" begin="-6.4s" repeatCount="indefinite" />
+  </rect>
+  <rect x="1" y="26" width="3" height="40" rx="1.5" fill="#f43f5e" filter="url(#softGlow)" />
+
+  <text x="22" y="30" class="mono" font-size="10.5" font-weight="700" fill="#38bdf8" letter-spacing="1.6">LAB-05 <tspan fill="#a78bfa" font-weight="400">// RDS · MULTI-AZ · MYSQL</tspan></text>
+  <rect x="354" y="28" width="44" height="44" rx="11" fill="#1b1138" stroke="#3b1d6a" />
+  <g transform="translate(376 50)" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="-2" cy="-9" rx="10" ry="3.6" stroke="#f43f5e" stroke-width="1.5" fill="#150d2b" /><path d="M-12 -9 v15 c0 2 4.5 3.6 10 3.6 s10 -1.6 10 -3.6 v-15" stroke="#a855f7" stroke-width="1.4" fill="#150d2b" /><path d="M-12 -2 c0 2 4.5 3.6 10 3.6 s10 -1.6 10 -3.6" stroke="#a855f7" stroke-width="1.1" /><rect x="2" y="3" width="11" height="9" rx="2" fill="#230d1d" stroke="#f43f5e" stroke-width="1.4" /><path d="M4.5 3 v-2.5 a3 3 0 0 1 6 0 v2.5" stroke="#f3e8ff" stroke-width="1.3" /></g>
+
+  <text x="22" y="58" class="sans" font-size="16.5" font-weight="700" fill="#f3e8ff">Multi-AZ RDS DB &amp; Web App</text>
+  <text x="22" y="77" class="mono" font-size="10.2" fill="#a78bfa">labs/05-amazon-rds.md</text>
+  <g class="sans" font-size="12.6" fill="#e9d5ff" opacity=".88">
+    <text x="22" y="100">Private MySQL Multi-AZ DB, SG chaining :3306</text>
+    <text x="22" y="116">&amp; live Address Book app integration.</text>
+  </g>
+  <g class="mono" font-size="9.5" letter-spacing=".3"><rect x="22.0" y="128" width="37.5" height="18" rx="9" fill="#1a0f33" stroke="#3b1d6a" /><text x="40.8" y="140.5" text-anchor="middle" fill="#c084fc">RDS</text><rect x="66.5" y="128" width="50.5" height="18" rx="9" fill="#1a0f33" stroke="#3b1d6a" /><text x="91.8" y="140.5" text-anchor="middle" fill="#c084fc">MYSQL</text><rect x="124.0" y="128" width="70.0" height="18" rx="9" fill="#1a0f33" stroke="#3b1d6a" /><text x="159.0" y="140.5" text-anchor="middle" fill="#c084fc">MULTI-AZ</text><rect x="201.0" y="128" width="70.0" height="18" rx="9" fill="#1a0f33" stroke="#3b1d6a" /><text x="236.0" y="140.5" text-anchor="middle" fill="#c084fc">SG CHAIN</text></g>
+  <path d="M389 132H399V142M399 132L389.5 141.5" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round" opacity=".88" />
+</svg>
