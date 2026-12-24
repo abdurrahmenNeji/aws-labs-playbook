@@ -190,7 +190,7 @@ aws-labs-playbook/
 
 <p align="center">
   <sub>
-    Maintained by <b>Abdurrahmen Neji</b> ·
+    Maintained by <b>Abdurrahmen Neji!</b> ·
     <a href="https://github.com/abdurrahmenNeji">GitHub Profile ↗</a> ·
     <a href="https://www.linkedin.com/in/neji-abdurrahmen/">LinkedIn ↗</a> ·
     <a href="https://github.com/abdurrahmenNeji/abdurrahmen-portfolio">Portfolio ↗</a> ·
